@@ -72,6 +72,53 @@ module set's fingerprint, which must be the same on the server and its players:
 module set b5973defa99b - the same on the server and its players
 ```
 
+### The Wilden Chimera's leap with its target gone
+
+**Mods:** [Ars Nouveau](https://www.curseforge.com/minecraft/mc-mods/ars-nouveau) 5.14.0.
+
+**What went wrong:** the Wilden Chimera (`ars_nouveau:wilden_boss`) crashed the server ("Ticking
+entity", `NullPointerException: Cannot invoke "LivingEntity.getX()" because the return value of
+"WildenChimera.getTarget()" is null` at `ChimeraLeapRamGoal.tick(ChimeraLeapRamGoal.java:74)`). Its
+leap ram crouches for 20 ticks and then jumps at its target. When the target is gone on the tick of
+the jump - the player died, logged out or got out of range - the goal notices and ends the ram, but
+then carries on and reads the target's position for the jump anyway.
+
+**The fix:** when the chimera's target is gone (none, or no longer alive), the leap ram ends once, the
+way it ends a ram without a target itself (Ars Nouveau's own `endRam()`), and skips the rest of that
+tick; and it tells the chimera's goal selector that it cannot go on, so it is stopped before its next
+tick. A leap at a living target is unchanged. Only applied when Ars Nouveau is installed; the log says
+so at startup, and again when the goal's class loads (at the latest when the first chimera appears):
+
+```
+[Colony Patches]: Fix arsnouveau.ChimeraLeapRamGoalMixin is on
+[Colony Patches]: Fix arsnouveau.ChimeraLeapRamGoalMixin applied to
+com.hollingsworth.arsnouveau.common.entity.goal.chimera.ChimeraLeapRamGoal
+```
+
+Every goal in Ars Nouveau 5.14.0's `common/entity/goal/chimera/` was checked in its bytecode for a
+target read without a check:
+
+| Goal | Target read without a check |
+| --- | --- |
+| `ChimeraLeapRamGoal` | yes: the jump, line 74 - guarded by Colony Patches |
+| `ChimeraRamGoal` | no: every read follows a null check in the same tick |
+| `ChimeraDiveGoal` | no |
+| `ChimeraSpikeGoal` | no |
+| `ChimeraRageGoal` | no (only in `start()`, after a null check) |
+| `ChimeraSummonGoal` | does not use the target |
+| `WildenSummon` (the Wilden Hunter's) | no |
+
+Tested headless on a dedicated server with Ars Nouveau 5.14.0 (and curios and geckolib, which it
+needs); 1.3.0 also with the full server set of *Lovkar's MineColonies Ultimate* 1.6.53. A test mod
+spawns a Wilden Chimera, starts its own leap ram at a target, ticks it through the 20-tick crouch and
+then takes the target away:
+
+| Target taken away just before the jump | Colony Patches 1.2.0 | Colony Patches 1.3.0 |
+| --- | --- | --- |
+| cleared, the goal ticked 3 times | `NullPointerException` at `ChimeraLeapRamGoal.java:74` on every tick | no exception, the leap ended |
+| cleared, the chimera's goal selector ticked | the same exception through `GoalSelector.tickRunningGoals` - the crash | no exception, the goal stopped |
+| killed (still the target, no longer alive) | the chimera leaps at the dead target | no leap, the goal ended |
+
 ## Option: several colonies per player
 
 MineColonies lets a player own one colony. Placing a second Town Hall only offers to delete or
@@ -107,7 +154,12 @@ a farmer and a field of 24 ripe plants (`tools/harness`).
 
 Drop the jar into `mods/` **on the server and on every client** (single player runs a server too).
 The corn fix does nothing in a game without the mods it patches; the module numbering does nothing
-without MineColonies.
+without MineColonies; the chimera fix does nothing without Ars Nouveau.
+
+A 1.2.0 player can join a 1.3.0 server and a 1.3.0 player a 1.2.0 server: both register the same
+network payload (`colony_patches:module_numbers`, version `1`), the same settings and the same module
+numbering. The chimera fix runs on the server only, so updating the server to 1.3.0 is enough for it;
+players may keep 1.2.0 until they update.
 
 ## Building
 

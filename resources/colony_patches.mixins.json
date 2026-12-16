@@ -7,7 +7,8 @@
   "mixins": [
     "compat.CornCropMixin",
     "minecolonies.CreateColonyMessageMixin",
-    "minecolonies.GetColonyInfoMessageMixin"
+    "minecolonies.GetColonyInfoMessageMixin",
+    "arsnouveau.ChimeraLeapRamGoalMixin"
   ],
   "injectors": {
     "defaultRequire": 0

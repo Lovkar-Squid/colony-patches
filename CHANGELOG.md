@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.3.0]
+
+### Fixed
+- **The Wilden Chimera's leap with its target gone** (Ars Nouveau 5.14.0): when the chimera's target
+  was gone on the tick it leapt (the player died, logged out or got out of range), its leap ram read
+  the missing target's position and crashed the server (`NullPointerException` in
+  `ChimeraLeapRamGoal.tick`, "Ticking entity"). The leap now ends instead, as Ars Nouveau ends any ram.
+  Only applied when Ars Nouveau is installed; the chimera's other goals already check their target.
+
+### Changed
+- The log says at startup which fixes are on (or which mods they are missing), and names each class a
+  fix patches when that class loads.
+
+### Notes
+- Same network payload as 1.2.0 (`colony_patches:module_numbers`, version `1`): 1.2.0 players can join
+  a 1.3.0 server and the other way round. The chimera fix only needs the server.
+
 ## [1.2.0]
 
 ### Added
