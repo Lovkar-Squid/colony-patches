@@ -119,6 +119,47 @@ then takes the target away:
 | cleared, the chimera's goal selector ticked | the same exception through `GoalSelector.tickRunningGoals` - the crash | no exception, the goal stopped |
 | killed (still the target, no longer alive) | the chimera leaps at the dead target | no leap, the goal ended |
 
+### Safe Paths and the rails
+
+**Mods:** [Safe Paths](https://www.curseforge.com/projects/1600734) 2.5.1.
+
+**What went wrong:** on a server where MineColonies colonists walk along rail lines, the rails
+dropped off as items, one after another. Safe Paths turns the block an entity walks on into a dirt
+path once enough path creators (players and, with MineColonies, citizens) have passed it. A rail has
+no collision, so a colonist walking along a rail stands on the block under it, and that block became a
+path. A dirt path is only 15/16 of a block high, a rail needs a full top face to stay up, so the
+neighbour update that follows the conversion removed it. Safe Paths only checks that the new path can
+survive; it does not look at what is on top.
+
+**The fix:** Colony Patches stops Safe Paths from counting passes on a block that has a rail on it. The
+same goes for blocks you walk through that need firm ground just as much: pressure plates, redstone
+dust, torches, buttons, levers, signs and banners. Dirt or grass under them stays as it is, and the
+block on top stays where it is. Nothing else in Safe Paths changes: plain ground, ground with short
+grass, snow, flowers, saplings or crops on it still becomes a path, paths are still restored when
+unused, and none of its settings or commands is touched. Only applied when Safe Paths is installed; the
+log says so at startup, and again when its class loads:
+
+```
+[Colony Patches]: Fix safepaths.PathCreationEventMixin is on
+[Colony Patches]: Fix safepaths.PathCreationEventMixin applied to com.ahmetakif.safepaths.PathCreationEvent
+```
+
+The fix runs on the server only. Rails that already fell off are not brought back.
+
+Tested headless on a dedicated server with Safe Paths 2.5.1. A test mod walks a player-like entity back
+and forth over a block 25 times, the way Safe Paths counts passes, in eight cases:
+
+| Ground and what is on it | Safe Paths alone | With Colony Patches 1.4.0 |
+| --- | --- | --- |
+| dirt, rail | dirt path, the rail is gone | unchanged |
+| grass block, rail | dirt path, the rail is gone | unchanged |
+| dirt, stone pressure plate | path | unchanged |
+| dirt, redstone dust | path | unchanged |
+| dirt, torch | path | unchanged |
+| dirt, nothing on it | dirt path | dirt path |
+| grass block, short grass | dirt path | dirt path |
+| grass block, poppy | dirt path | dirt path |
+
 ## Option: several colonies per player
 
 MineColonies lets a player own one colony. Placing a second Town Hall only offers to delete or
@@ -154,12 +195,13 @@ a farmer and a field of 24 ripe plants (`tools/harness`).
 
 Drop the jar into `mods/` **on the server and on every client** (single player runs a server too).
 The corn fix does nothing in a game without the mods it patches; the module numbering does nothing
-without MineColonies; the chimera fix does nothing without Ars Nouveau.
+without MineColonies; the chimera fix does nothing without Ars Nouveau; the rail fix does nothing
+without Safe Paths.
 
-A 1.2.0 player can join a 1.3.0 server and a 1.3.0 player a 1.2.0 server: both register the same
+A 1.3.0 player can join a 1.4.0 server and a 1.4.0 player a 1.3.0 server: both register the same
 network payload (`colony_patches:module_numbers`, version `1`), the same settings and the same module
-numbering. The chimera fix runs on the server only, so updating the server to 1.3.0 is enough for it;
-players may keep 1.2.0 until they update.
+numbering. The chimera fix and the rail fix run on the server only, so updating the server to 1.4.0
+is enough for them; players may keep 1.3.0 until they update.
 
 ## Building
 

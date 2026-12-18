@@ -8,7 +8,8 @@
     "compat.CornCropMixin",
     "minecolonies.CreateColonyMessageMixin",
     "minecolonies.GetColonyInfoMessageMixin",
-    "arsnouveau.ChimeraLeapRamGoalMixin"
+    "arsnouveau.ChimeraLeapRamGoalMixin",
+    "safepaths.PathCreationEventMixin"
   ],
   "injectors": {
     "defaultRequire": 0

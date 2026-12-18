@@ -23,7 +23,8 @@ public final class ColonyPatchesMixinPlugin implements IMixinConfigPlugin {
             "compat.CornCropMixin", List.of("minecolonies_compatibility", "culturaldelights"),
             "minecolonies.GetColonyInfoMessageMixin", List.of("minecolonies"),
             "minecolonies.CreateColonyMessageMixin", List.of("minecolonies"),
-            "arsnouveau.ChimeraLeapRamGoalMixin", List.of("ars_nouveau"));
+            "arsnouveau.ChimeraLeapRamGoalMixin", List.of("ars_nouveau"),
+            "safepaths.PathCreationEventMixin", List.of("safepaths"));
     private static final Logger LOG = LoggerFactory.getLogger("Colony Patches");
     private static final Set<String> TOLD = ConcurrentHashMap.newKeySet();
 
