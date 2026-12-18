@@ -153,9 +153,9 @@ and forth over a block 25 times, the way Safe Paths counts passes, in eight case
 | --- | --- | --- |
 | dirt, rail | dirt path, the rail is gone | unchanged |
 | grass block, rail | dirt path, the rail is gone | unchanged |
-| dirt, stone pressure plate | path | unchanged |
-| dirt, redstone dust | path | unchanged |
-| dirt, torch | path | unchanged |
+| dirt, stone pressure plate | unchanged (vanilla keeps a dirt path from forming under a plate) | unchanged |
+| dirt, redstone dust | dirt path, the dust is gone | unchanged |
+| dirt, torch | dirt path, the torch is gone | unchanged |
 | dirt, nothing on it | dirt path | dirt path |
 | grass block, short grass | dirt path | dirt path |
 | grass block, poppy | dirt path | dirt path |
