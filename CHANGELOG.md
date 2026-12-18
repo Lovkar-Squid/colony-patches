@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0]
+
+### Fixed
+- **Rails dropping off where colonists walk** (Safe Paths 2.5.1): Safe Paths turns the block an entity
+  walks on into a dirt path after enough passes. A rail has no collision, so an entity walking along
+  a rail line stands on the block under it; that block became a path, a dirt path is not a full block,
+  and the rail lost its support and dropped as an item. MineColonies colonists walk rail lines every
+  day. Safe Paths now leaves the ground under a rail alone, and likewise under other blocks that are
+  walked through but need firm ground: pressure plates, redstone dust, torches, buttons, levers, signs
+  and banners. Such a block never even counts passes.
+  Everything else stays as Safe Paths has it: plain ground, grass, flowers, saplings and snow are
+  still trampled, and unused paths are still restored. Only applied when Safe Paths is installed.
+
+### Notes
+- Same network payload as 1.3.0 (`colony_patches:module_numbers`, version `1`): 1.3.0 players can join
+  a 1.4.0 server and the other way round. The Safe Paths fix only needs the server.
+
 ## [1.3.0]
 
 ### Fixed

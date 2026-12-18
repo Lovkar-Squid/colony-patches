@@ -5,7 +5,7 @@ issueTrackerURL="https://github.com/Lovkar-Squid/colony-patches/issues"
 
 [[mods]]
 modId="colony_patches"
-version="1.3.0"
+version="1.4.0"
 displayName="Colony Patches"
 authors="Lovkar & Claude"
 displayURL="https://github.com/Lovkar-Squid/colony-patches"
@@ -15,7 +15,8 @@ description='''Small compatibility fixes for MineColonies modpacks. Each fix onl
 - Cultural Delights corn: with MineColonies Compatibility 3.57 and Cultural Delights 0.18, a farmer working a field of corn crashed the server. Farmers now harvest the corn as an ordinary crop.
 - Building modules numbered the same on the server and its players: on a dedicated server, the windows of some addon buildings did not sync and the town hall's statistics page crashed. Needed on the server and on every client.
 - Several colonies per player (off by default): severalColoniesPerPlayer in config/colony_patches-server.toml lets a player found a new colony while owning one.
-- Ars Nouveau's Wilden Chimera: when its target was gone just as it leapt, the leap ram crashed the server. The leap now ends instead.'''
+- Ars Nouveau's Wilden Chimera: when its target was gone just as it leapt, the leap ram crashed the server. The leap now ends instead.
+- Safe Paths: the ground under a rail (or a pressure plate, redstone dust, a torch...) no longer turns into a dirt path when colonists or players walk along it, so the rail no longer drops off. Nothing else in Safe Paths changes.'''
 
 [[mixins]]
 config="colony_patches.mixins.json"
