@@ -23,8 +23,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * with a plant on it (BushBlock: flowers, saplings, crops and mushrooms, which trampling is meant to break)
  * is still trampled.
  *
- * A block with a collision shape (carpets, slabs, fences...) is not in the way of a path conversion by this
- * rule, because an entity cannot walk through it and so cannot be standing on the block below it.
+ * Blocks with a collision shape (carpets, slabs, fences...) are not covered by this rule: an entity cannot
+ * walk through them, and Safe Paths' own check of whether the new path can survive there applies as before.
  *
  * Used by mixin.safepaths.PathCreationEventMixin, which keeps such a block from counting passes at all.
  * Restoring an unused path to its original terrain is not touched.
